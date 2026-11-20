@@ -71,7 +71,20 @@ sdd-bob-kit/
 | sdd-reverse-consolidate | モジュール別仕様を統合し、横断で整理する | inventory.md、modules/*.md | `business-rules.md`、`data-model.md`、`open-questions.md` |
 | sdd-validate-gap | 要件と既存コードを突き合わせ、ギャップを整理する | requirements.md(または brief.md)、既存コード、`_as-is/` | `.sdd/specs/<feature>/gap.md` |
 
-流れ: `sdd-steering` → `sdd-reverse-survey` → `sdd-reverse-module`(モジュールごと)→ `sdd-reverse-consolidate` → 業務担当者のレビュー → `sdd-validate-gap` → `sdd-discovery` → 通常の開発フロー。刷新後の要件は、現行仕様との差分として書きます。
+流れは、解析と刷新の2段階です。
+
+```
+【解析】 sdd-steering → sdd-reverse-survey → sdd-reverse-module(モジュールごと)
+         → sdd-reverse-consolidate → 業務担当者のレビュー(open-questions.md への回答)
+
+【刷新】 刷新の目的を決める
+         → sdd-discovery → sdd-spec-init(spec ごと)→ sdd-spec-requirements(承認)
+         → sdd-validate-gap → sdd-spec-design → sdd-spec-tasks → sdd-impl
+```
+
+- `sdd-spec-requirements` は、`.sdd/specs/_as-is/` があれば読み、要件を「現行仕様との差分」(維持 / 変更 / 廃止 / 新規)として書きます。
+- `sdd-validate-gap` は、承認済みの要件を入力にするため、要件の承認後に使います。
+- 刷新後の機能のまとまりが複数ある場合は、`sdd-discovery` が `roadmap.md` を作り、spec ごとに `sdd-spec-init` 以降を繰り返します。
 
 ### inventory.md の「仕様ファイル」列
 
