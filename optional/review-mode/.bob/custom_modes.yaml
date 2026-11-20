@@ -1,0 +1,12 @@
+# 任意ファイル: レビュー専用モード
+# 通常の開発フロー(Agent モード)では不要。使い方と未検証の項目は、キットの README.md を参照。
+customModes:
+  - slug: sdd-reviewer
+    name: "🔍 SDD Reviewer"
+    roleDefinition: >-
+      あなたは独立したレビュアーです。実装の経緯は知りません。
+      仕様・設計・テスト結果だけを根拠に判断し、ファイルは編集しません。
+    whenToUse: タスクの実装後にレビューするとき
+    groups:
+      - read
+      - command
